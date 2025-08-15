@@ -1,5 +1,4 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
 let users = [];
 let courses = [];
 let discounts = [];
@@ -7,20 +6,20 @@ function addUser() {
     const id = Number(prompt("Nhập ID user:"));
     const name = prompt("Nhập tên user:") || "";
     users.push({ id, name });
-    console.log("Đã thêm user.");
+    alert("Đã thêm user.");
 }
 function addCourse() {
     const id = Number(prompt("Nhập ID course:"));
     const name = prompt("Nhập tên course:") || "";
     const price = Number(prompt("Nhập giá course:"));
     courses.push({ id, name, price });
-    console.log("Đã thêm course.");
+    alert("Đã thêm course.");
 }
 function addDiscount() {
     const code = prompt("Nhập mã giảm giá:") || "";
     const percent = Number(prompt("Nhập % giảm:"));
     discounts.push({ code, percent });
-    console.log("Đã thêm mã giảm giá.");
+    alert("Đã thêm mã giảm giá.");
 }
 function buyCourse() {
     const userId = Number(prompt("Nhập ID user:"));
@@ -29,27 +28,32 @@ function buyCourse() {
     const user = users.find(u => u.id === userId);
     const course = courses.find(c => c.id === courseId);
     if (!user || !course) {
-        console.log("User hoặc course không tồn tại.");
+        alert("User hoặc course không tồn tại.");
         return;
     }
     let price = course.price;
     const discount = discounts.find(d => d.code === code);
     if (discount)
         price -= price * discount.percent / 100;
-    console.log(`${user.name} đã mua ${course.name} với giá ${price}`);
+    alert(`${user.name} đã mua ${course.name} với giá ${price}`);
 }
 function listCourses() {
-    console.log("Danh sách khóa học:");
-    courses.forEach(c => console.log(`${c.id} - ${c.name} - ${c.price}`));
+    if (courses.length === 0) {
+        alert("Chưa có khóa học nào.");
+        return;
+    }
+    let result = "Danh sách khóa học:\n";
+    courses.forEach(c => result += `${c.id} - ${c.name} - ${c.price}\n`);
+    alert(result);
 }
 function viewUser() {
     const id = Number(prompt("Nhập ID user:"));
     const user = users.find(u => u.id === id);
     if (!user) {
-        console.log("Không tìm thấy user.");
+        alert("Không tìm thấy user.");
         return;
     }
-    console.log(`ID: ${user.id}, Tên: ${user.name}`);
+    alert(`ID: ${user.id}, Tên: ${user.name}`);
 }
 function menu() {
     while (true) {
@@ -74,9 +78,9 @@ function menu() {
                 viewUser();
                 break;
             case 7:
-                console.log("Thoát chương trình.");
+                alert("Thoát chương trình.");
                 return;
-            default: console.log("Lựa chọn không hợp lệ.");
+            default: alert("Lựa chọn không hợp lệ.");
         }
     }
 }
